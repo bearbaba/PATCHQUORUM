@@ -3,6 +3,7 @@ import {useState,useEffect,useRef} from "react";
 import {connectWallet,getWalletSession,getInjectedProvider,publicRead,submitWrite,type WalletSession} from "../lib/genlayer";
 import {config} from "../lib/config";
 import type {ChainSnapshot} from "../lib/tx-status";
+import {watchTransaction} from "../lib/tx-watch";
 const T=process.env.NEXT_PUBLIC_TRIBUNAL_ADDRESS||"0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC", G=process.env.NEXT_PUBLIC_GATE_ADDRESS||"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f";
 const validAddress=(s:string)=>/^0x[0-9a-fA-F]{40}$/.test(s)&&!/^0x0{40}$/.test(s);
 const ready=[T,G].every(validAddress)&&new Set([T,G].map(x=>x.toLowerCase())).size===2;
@@ -36,19 +37,18 @@ export default function Page(){
  const [wallet,setWallet]=useState<WalletSession|null>(null),[id,setId]=useState(""),[reviewer,setReviewer]=useState(""),[values,setValues]=useState<string[]>(config.fields.map(()=>"")),[state,setState]=useState<State|null>(null),[pending,setPending]=useState<Pending|null>(null),[busy,setBusy]=useState(""),[msg,setMsg]=useState(""),[error,setError]=useState(""),[fee,setFee]=useState(""),[hash,setHash]=useState(""),[history,setHistory]=useState<Obj|null>(null),[historyRev,setHistoryRev]=useState("1");
  const [tab,setTab]=useState("overview"),[binding,setBinding]=useState("Not checked");
  const lock=useRef(false),disconnected=useRef(true);
- useEffect(()=>{try{const p=JSON.parse(localStorage.getItem(key)||"null") as Pending|null;if(p&&validId(p.id)&&/^0x[0-9a-fA-F]{64}$/.test(p.hash)){setPending(p);setId(p.id);setTab("review");}else{const last=localStorage.getItem(key+":case");if(last&&validId(last))setId(last);}}catch{}},[]);
+ useEffect(()=>{try{const p=JSON.parse(localStorage.getItem(key)||"null") as Pending|null;if(p&&validId(p.id)&&/^0x[0-9a-fA-F]{64}$/.test(p.hash)){setPending(p);setId(p.id);setTab(p.method==="open_case"||p.method==="assess"?"review":"action");}else{const last=localStorage.getItem(key+":case");if(last&&validId(last)){setId(last);void run("Restoring last case",async()=>{const r=await read(last);setTab(Object.keys(r.action).length?"action":"review");setMsg("Last case restored from Studionet.")})}}}catch{}},[]);
  useEffect(()=>{const p=getInjectedProvider();const change=()=>{if(!disconnected.current)getWalletSession().then(setWallet).catch(()=>setWallet(null));};p?.on?.("accountsChanged",change);p?.on?.("chainChanged",change);return()=>{p?.removeListener?.("accountsChanged",change);p?.removeListener?.("chainChanged",change);};},[]);
  function persist(p:Pending|null){setPending(p);try{if(p)localStorage.setItem(key,JSON.stringify(p));else localStorage.removeItem(key);}catch{}}
  async function run(label:string,fn:()=>Promise<void>){if(lock.current)return;lock.current=true;setBusy(label);setError("");setMsg("");try{await fn()}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy("");lock.current=false}}
  async function read(cid:string){const s=await readState(cid);setState(s);setBinding("Verified");try{localStorage.setItem(key+":case",cid)}catch{}return s}
  async function verify(p:Pending){
-  setBusy("Verifying GenLayer receipt");setHash(p.hash);
-  for(let i=0;i<80;i++){
-   const response=await fetch("/api/tx-status?hash="+encodeURIComponent(p.hash),{cache:"no-store"});
-   if(!response.ok)throw Error("RPC unavailable. Resume the saved transaction; do not resend.");
-   const s=await response.json() as ChainSnapshot;setMsg(s.message);
-   if(s.terminalFailure){persist(null);throw Error(s.message);}
-   if(s.verified){
+  setBusy("Awaiting finalization");setHash(p.hash);setId(p.id);
+  const result=await watchTransaction({hash:p.hash,
+   load:async()=>{const response=await fetch("/api/tx-status?hash="+encodeURIComponent(p.hash),{cache:"no-store",signal:AbortSignal.timeout(45000)});if(!response.ok)throw Error("RPC unavailable");return await response.json() as ChainSnapshot},
+   progress:(message,phase)=>{setBusy(phase);setMsg(message);setError("")},
+   wait:ms=>new Promise<void>(resolve=>setTimeout(resolve,document.hidden?Math.max(ms,30000):ms)),
+   readback:async()=>{
     const r=await read(p.id);
     if(p.method==="open_case"){
       if(lower(r.scope.owner)!==lower(p.account)||lower(r.scope.reviewer)!==lower(p.reviewer)||!config.fields.every((f,i)=>r.scope[f.key]===p.values?.[i]))throw Error("Scope readback mismatch.");
@@ -60,12 +60,14 @@ export default function Page(){
       const action=parse(await publicRead(G,"get_record",[p.id,p.revision]));
       if(action.status!==p.expected||action.decision_hash!==p.decisionHash)throw Error("Action readback mismatch.");
     }
-    persist(null);setMsg("FINALIZED · CONSENSUS ACCEPTED · EXECUTION SUCCESS · STATE VERIFIED");if(p.method==="open_case")setTab("review");if(p.method==="assess")setTab("review");return;
+
    }
-   await new Promise(r=>setTimeout(r,3500));
-  }
-  throw Error("Finalization not confirmed. Resume the saved transaction; do not resend.");
+  });
+  if(result.terminalFailure){persist(null);throw Error(result.message)}
+  persist(null);setMsg("FINALIZED · CONSENSUS ACCEPTED · EXECUTION SUCCESS · STATE VERIFIED");setTab(p.method==="open_case"||p.method==="assess"?"review":"action");
  }
+ // Resume the existing hash automatically after refresh; never submit from this effect.
+ useEffect(()=>{if(pending&&!lock.current)void run("Resuming saved transaction",()=>verify(pending));},[pending]);
  async function write(method:string,expected="",actionArg?:string){
   if(!wallet||pending)throw Error("Connect wallet and resolve pending transaction first.");
   await bindings();const account=wallet.account;let cid=id,target="",args:(string|number)[]=[],rev=0,scopeHash="",decisionHash="",bound:string[]|undefined;
@@ -116,6 +118,6 @@ export default function Page(){
  {tab==="review"&&<><div className="section-head"><div><span className="eyebrow">Step 02 / validator assessment</span><h1>Evidence review</h1><p>Retrieve the exact case, then assess the official source evidence.</p></div><span className="pill">{role}</span></div><div className="grid"><section className="card"><h2>Find case</h2>{caseInput}<div className="row">{readButton}<button className="secondary" disabled={!validId(id)} onClick={()=>void copyId()}>Copy ID</button>{button("assess",rev?"Reassess evidence":"Assess evidence",owner,"")}</div>{state?<><h3 style={{marginTop:20}}>Sealed scope</h3>{fields(state.scope,["case_id",...config.fields.map(f=>f.key),"owner","reviewer","scope_hash"])}</>:<div className="empty" style={{marginTop:16}}>No case loaded<p>Create a new case or read an existing ID.</p></div>}</section><section className="card"><h2>Consensus result</h2>{state?<><div className="decision"><span className="eyebrow">Revision {rev}</span><strong>{statusLabel.replaceAll("_"," ")}</strong></div>{evidence&&fields(evidence,["osv","vendor","reason","quote","digest","osv_digest","vendor_digest","source","osv_url","vendor_url"])}{rev>0&&detail(state.decision)}<div className="actions"><button disabled={!rev} onClick={()=>navigate("action")}>Continue to {recall?"protective actions":"trial approval"}</button></div></>:<div className="empty">No decision loaded<p>Evidence and revision appear after a case is read.</p></div>}<p style={{marginTop:14}}><small>{config.warning}</small></p></section></div></>}
  {tab==="action"&&<><div className="section-head"><div><span className="eyebrow">Step 03 / deterministic execution</span><h1>{recall?"Protective actions":"Trial approval"}</h1><p>Actions bind to the current decision hash and designated signer.</p></div><span className="pill">{role}</span></div><div className="grid"><section className="card"><h2>{recall?"Hold workflow":"Trial workflow"}</h2>{!state?<>{caseInput}<div className="row">{readButton}</div><div className="empty" style={{marginTop:16}}>Read a case to continue.</div></>:<><div className="decision"><span className="eyebrow">Revision {rev||"—"}</span><strong>{status||"No action recorded"}</strong><p>{statusLabel.replaceAll("_"," ")}</p></div><div className="actions">{recall?<>{button("propose_hold","Propose quarantine",owner&&rev>0&&!status,"PROPOSED","QUARANTINE")}{button("propose_hold","Escalate to recall officer",owner&&rev>0&&!status,"PROPOSED","ESCALATE_TO_RECALL_OFFICER")}{button("acknowledge_hold","Acknowledge hold",review&&status==="PROPOSED","ACKNOWLEDGED")}</>:<>{button("request_trial","Request trial",owner&&supported&&!status,"REQUESTED")}{button("approve_trial","Approve trial",review&&supported&&status==="REQUESTED","APPROVED")}{button("consume_trial","Consume once",owner&&supported&&status==="APPROVED","CONSUMED")}{button("revoke_trial","Revoke",(owner||review)&&["REQUESTED","APPROVED"].includes(status),"REVOKED")}</>}</div>{hasAction&&detail(state.action)}</>}</section><section className="card"><h2>Signer handoff</h2><p>Owner opens and assesses the case. The designated reviewer must use their own wallet account for approval or acknowledgement.</p>{state&&fields(state.scope,["owner","reviewer"])}<div className="notice" style={{marginTop:16}}>{recall?"Acknowledgement is a signed declaration, not proof of physical quarantine. No release action is available.":"A trial marker is not authorization to deploy production software. A newer decision invalidates older approval."}</div><button className="secondary" onClick={()=>navigate("review")}>Back to evidence</button></section></div></>}
  {tab==="history"&&<><div className="section-head"><div><span className="eyebrow">Evidence ledger</span><h1>Audit trail</h1><p>Retrieve immutable historical revisions, not inferred outcomes.</p></div></div><div className="grid"><section className="card"><h2>Query case</h2>{caseInput}{readButton}<label>Historical revision<input type="number" min="1" value={historyRev} onChange={e=>setHistoryRev(e.target.value)}/></label><button className="secondary" disabled={!!busy||!rev} onClick={()=>run("Reading history",async()=>{const n=Number(historyRev);if(!Number.isInteger(n)||n<1||n>rev)throw Error("Invalid revision");setHistory(parse(await publicRead(T,"get_revision",[id,n])))})}>Read immutable revision</button></section><section className="card"><h2>Stored record</h2>{history?<>{fields(history,["case_id","revision","status","scope_hash","decision_hash"])}{detail(history)}</>:<div className="empty">No revision selected</div>}</section></div></>}
- {(busy||pending||hash||msg||error)&&<section className={"card tx "+(error?"error-state":"")} aria-live="polite"><div className="row"><h2>Transaction activity</h2>{busy&&<span className="pill"><span className="spinner"/>{busy}</span>}</div>{fee&&<p>Estimated fee: {fee} test GEN</p>}{(pending||hash)&&<p className="mono"><a href={"https://explorer-studio.genlayer.com/tx/"+(pending?.hash||hash)} target="_blank" rel="noreferrer">{pending?.hash||hash} ↗</a></p>}{pending&&<button disabled={!!busy} onClick={()=>run("Resuming",()=>verify(pending))}>Resume verification</button>}{msg&&<p>{msg}</p>}{error&&<p role="alert" className="error">{error}</p>}</section>}
+ {(busy||pending||hash||msg||error)&&<section className={"card tx "+(error?"error-state":"")} aria-live="polite"><div className="row"><h2>Transaction activity</h2>{busy&&<span className="pill"><span className="spinner"/>{busy}</span>}</div>{fee&&<p>Estimated fee: {fee} test GEN</p>}{(pending||hash)&&<p className="mono"><a href={"https://explorer-studio.genlayer.com/tx/"+(pending?.hash||hash)} target="_blank" rel="noreferrer">{pending?.hash||hash} ↗</a></p>}{pending&&!busy&&<button disabled={!!busy} onClick={()=>run("Resuming",()=>verify(pending))}>Resume verification</button>}{msg&&<p>{msg}</p>}{error&&<p role="alert" className="error">{error}</p>}</section>}
  <footer><span>V1.0 · Public testnet only · No mainnet actions</span><a href={"https://github.com/bearbaba/"+config.name+"/tree/main/contracts"} target="_blank" rel="noreferrer">Intelligent Contract source ↗</a></footer></div></main></div>
 }
