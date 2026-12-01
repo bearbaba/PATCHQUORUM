@@ -34,14 +34,16 @@ class PatchQuorum(gl.Contract):
         self.next_id = u32(1)
 
     @gl.public.write
-    def open_case(self, osv_id: str, cve: str, usn: str, ecosystem: str, package: str, version: str) -> None:
+    def open_case(self, case_id: str, osv_id: str, cve: str, usn: str, ecosystem: str, package: str, version: str) -> None:
         if not token(osv_id,100) or not token(cve,32) or not cve.startswith("CVE-") or not token(usn,32) or not usn.startswith("USN-"):
             raise Exception("invalid advisory identity")
         if not ecosystem.startswith("Ubuntu:") or len(ecosystem)>60 or not token(package,100) or not version or len(version)>100:
             raise Exception("Ubuntu package scope required")
         if any(c in version for c in "\n\r\t"):
             raise Exception("invalid version")
-        cid = str(int(self.next_id))
+        if len(case_id) != 32 or any(c not in "0123456789abcdef" for c in case_id) or case_id in self.cases:
+            raise Exception("invalid or existing case ID")
+        cid = case_id
         self.next_id = u32(int(self.next_id) + 1)
         self.cases[cid] = Case(gl.message.sender_address,osv_id,cve,usn,ecosystem,package,version,u32(0),"PENDING","")
 
