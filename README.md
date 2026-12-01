@@ -1,21 +1,9 @@
-# PATCHQUORUM
+# PATCHQUORUM — V1.0 release candidate
 
-Evidence-based patch applicability adjudication for exact package versions and advisory scope. A supported claim is not a security certification.
+Deploy two Intelligent Contracts in order on Studionet:
+1. `contracts/PatchTribunal.py` — no constructor parameters. Anchors immutable scope and reviewer, evaluates OSV and Ubuntu evidence through validator consensus, and preserves revisions.
+2. `contracts/DeploymentGate.py` — constructor `tribunal_address` is the deployed first contract address. Checks pinned tribunal, scope and decision digests, signer roles, stale revisions and replay.
 
-**Development status:** offline policy prototype; no live GenLayer deployment or finalized transaction yet.
+Set NEXT_PUBLIC_TRIBUNAL_ADDRESS and NEXT_PUBLIC_GATE_ADDRESS and rebuild. Use two distinct testnet wallets and the website root. No real GEN. No live deployment claimed. Trial markers are not production deployment authorization.
 
-## Verification gates
-
-- Seal exact subject and evidence revision; reject stale and malformed evidence.
-- Independently retrieve and evaluate authoritative sources in GenLayer validators. Treat all external text as data, not instructions.
-- Preserve historical decisions; restrict updates to authorized case owners.
-- Provide wallet-signed Studionet transactions and finalized state readback before claiming live verification.
-- Provide public frontend, reproducible demo, source code and tests before Project Explorer submission.
-
-## Local tests
-
-Run `python -m unittest -v` with Python 3.10+. Fixtures are synthetic, not live evidence.
-
-Official data: https://osv.dev/ ; vendor advisories must be scoped to the actual distribution and release.
-
-GenLayer: https://docs.genlayer.com/
+Run python -m unittest -v, npm install, npm run typecheck, npm run build. See docs/LIVE-DEMO.md. Mock tests are not GenVM proof. Earlier single-contract prototype retained in prototypes/ for regression testing; earlier three-contract experiments remain in Git history.

@@ -58,13 +58,12 @@ fake.u32=int
 fake.TreeMap=dict
 sys.modules["genlayer"]=fake
 def load(name):
-    spec=importlib.util.spec_from_file_location(name,"contracts/v2/"+name+".py")
+    spec=importlib.util.spec_from_file_location(name,"contracts/"+name+".py")
     module=importlib.util.module_from_spec(spec)
     sys.modules[name]=module
     spec.loader.exec_module(module)
     return getattr(module,name)
 
-Registry=load("ReleaseAnchor")
 Tribunal=load("PatchTribunal")
 Gate=load("DeploymentGate")
 OWNER=Address("0x"+"a"*40)
@@ -85,17 +84,16 @@ class CrossContractTests(unittest.TestCase):
         instances.clear()
         fake.gl.vm.tamper=None
         fake.gl.message.sender_address=OWNER
-        self.anchor=Registry()
-        self.tribunal=Tribunal(ANCHOR)
-        self.gate=Gate(ANCHOR,TRIBUNAL)
-        instances[ANCHOR]=self.anchor
+        self.tribunal=Tribunal()
+        self.anchor=self.tribunal
+        self.gate=Gate(TRIBUNAL)
         instances[TRIBUNAL]=self.tribunal
         self.args=("USN-1-1","CVE-2026-1","USN-1-1","Ubuntu:22.04:LTS","example","1.1")
         self.anchor.open_case(ID,*self.args,REVIEWER)
     def assess(self):
         self.tribunal.assess(ID,0)
     def test_explicit_constructor(self):
-        self.assertIn('__init__', Registry.__dict__)
+        self.assertIn('__init__', Tribunal.__dict__)
     def test_duplicate_and_same_reviewer(self):
         with self.assertRaises(Exception): self.anchor.open_case(ID,*self.args,REVIEWER)
         with self.assertRaises(Exception): self.anchor.open_case("2"*32,*self.args,OWNER)

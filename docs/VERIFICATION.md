@@ -1,3 +1,9 @@
-# Release gate
+# PATCHQUORUM — V1.0 release candidate
 
-Offline fixtures test deterministic policy only. The production contract must bind source identity, exact subject and revision, retrieve official evidence independently, reject malformed responses and enforce ownership. Source labels alone do not prove origin or independence. Missing or stale evidence must not authorize action. Record finalized transaction hashes and readback before claiming live verification. No mainnet or automatic real-world action.
+Deploy two Intelligent Contracts in order on Studionet:
+1. `contracts/PatchTribunal.py` — no constructor parameters. Anchors immutable scope and reviewer, evaluates OSV and Ubuntu evidence through validator consensus, and preserves revisions.
+2. `contracts/DeploymentGate.py` — constructor `tribunal_address` is the deployed first contract address. Checks pinned tribunal, scope and decision digests, signer roles, stale revisions and replay.
+
+Set NEXT_PUBLIC_TRIBUNAL_ADDRESS and NEXT_PUBLIC_GATE_ADDRESS and rebuild. Use two distinct testnet wallets and the website root. No real GEN. No live deployment claimed. Trial markers are not production deployment authorization.
+
+Run python -m unittest -v, npm install, npm run typecheck, npm run build. See docs/LIVE-DEMO.md. Mock tests are not GenVM proof. Earlier single-contract prototype retained in prototypes/ for regression testing; earlier three-contract experiments remain in Git history.

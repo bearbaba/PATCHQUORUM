@@ -18,27 +18,36 @@ def signer():
 def address(value):
     return Address(value).as_hex.lower()
 
-@gl.contract_interface
-class AnchorAPI:
-    class View:
-        def get_case(self,case_id: str) -> str: ...
-        def get_protocol_version(self) -> str: ...
-    class Write:
-        pass
-
 class PatchTribunal(gl.Contract):
-    anchor: Address
+    cases: TreeMap[str,str]
     decisions: TreeMap[str,str]
     history: TreeMap[str,str]
 
-    def __init__(self,anchor_address: str):
-        self.anchor=Address(anchor_address)
+    def __init__(self):
+        pass
+
+    @gl.public.write
+    def open_case(self,case_id: str,osv_id: str, cve: str, usn: str, ecosystem: str, package: str, version: str,reviewer: str) -> None:
+        if osv_id != usn or not token(osv_id,100) or not cve.startswith("CVE-") or not token(cve,32) or not usn.startswith("USN-") or not token(usn,32):
+            raise Exception("invalid advisory identity")
+        if not ecosystem.startswith("Ubuntu:") or len(ecosystem)>60 or not token(package,100) or not version.strip() or len(version)>100 or any(c in version for c in "\n\r\t"):
+            raise Exception("invalid Ubuntu package scope")
+        if len(case_id)!=32 or any(c not in "0123456789abcdef" for c in case_id) or case_id in self.cases:
+            raise Exception("invalid or duplicate case ID")
+        owner=signer()
+        reviewer_address=address(reviewer)
+        if reviewer_address==owner or reviewer_address=="0x"+"0"*40:
+            raise Exception("independent nonzero reviewer required")
+        scope={"case_id":case_id,"owner":owner,"reviewer":reviewer_address,"osv_id":osv_id.strip(),"cve":cve.strip(),"usn":usn.strip(),"ecosystem":ecosystem.strip(),"package":package.strip(),"version":version.strip()}
+        scope["scope_hash"]=digest(scope)
+        self.cases[case_id]=encode(scope)
+
+    @gl.public.view
+    def get_case(self,case_id: str) -> str:
+        return self.cases.get(case_id,"{}")
 
     def _scope(self,case_id: str):
-        api=AnchorAPI(self.anchor).view()
-        if api.get_protocol_version()!="patchquorum-anchor-v1":
-            raise Exception("incompatible anchor")
-        scope=json.loads(api.get_case(case_id))
+        scope=json.loads(self.get_case(case_id))
         if scope.get("case_id")!=case_id:
             raise Exception("unknown case")
         return scope
@@ -111,7 +120,7 @@ class PatchTribunal(gl.Contract):
         if not isinstance(outcome,dict) or outcome.get("status") not in ("SUPPORTED_FOR_REVIEWED_SCOPE","DISPUTED","REFUTED","INSUFFICIENT"):
             raise Exception("malformed consensus outcome")
         revision+=1
-        record={"case_id":case_id,"anchor":self.anchor.as_hex.lower(),"scope_hash":scope["scope_hash"],"revision":revision,"status":outcome["status"],"evidence":outcome}
+        record={"case_id":case_id,"scope_hash":scope["scope_hash"],"revision":revision,"status":outcome["status"],"evidence":outcome}
         record["decision_hash"]=digest(record)
         self.history[case_id+":"+str(revision)]=encode(record)
         self.decisions[case_id]=encode(record)
@@ -123,10 +132,6 @@ class PatchTribunal(gl.Contract):
     @gl.public.view
     def get_revision(self,case_id: str,revision: u32) -> str:
         return self.history.get(case_id+":"+str(int(revision)),"{}")
-
-    @gl.public.view
-    def get_anchor(self) -> str:
-        return self.anchor.as_hex.lower()
 
     @gl.public.view
     def get_protocol_version(self) -> str:
