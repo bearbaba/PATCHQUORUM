@@ -3,7 +3,7 @@ import {useState,useEffect,useRef} from "react";
 import {connectWallet,getWalletSession,getInjectedProvider,publicRead,submitWrite,type WalletSession} from "../lib/genlayer";
 import {config} from "../lib/config";
 import type {ChainSnapshot} from "../lib/tx-status";
-const T=process.env.NEXT_PUBLIC_TRIBUNAL_ADDRESS||"", G=process.env.NEXT_PUBLIC_GATE_ADDRESS||"";
+const T=process.env.NEXT_PUBLIC_TRIBUNAL_ADDRESS||"0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC", G=process.env.NEXT_PUBLIC_GATE_ADDRESS||"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f";
 const validAddress=(s:string)=>/^0x[0-9a-fA-F]{40}$/.test(s)&&!/^0x0{40}$/.test(s);
 const ready=[T,G].every(validAddress)&&new Set([T,G].map(x=>x.toLowerCase())).size===2;
 const recall=config.name==="RECALLROUTE";
