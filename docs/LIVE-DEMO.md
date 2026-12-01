@@ -1,15 +1,16 @@
-# Live-source demo candidate (not yet an on-chain result)
+# Historical Studionet demo (not a live result)
 
-OSV USN-8087-1 and Ubuntu USN-8087-1 both identify CVE-2026-26007 for Ubuntu 22.04 LTS. The source package is python-cryptography; the vendor table lists binary python3-cryptography. Fixed version: 3.4.8-1ubuntu2.3. The sources share Canonical provenance: this is format and scope reconciliation, not two independent authorities.
+Historical CVE-scope exercise only. USN-8087-2 reports a regression in the original fix; do not install this version on the basis of this demo.
 
-- OSV ID: USN-8087-1
-- CVE: CVE-2026-26007
-- USN: USN-8087-1
-- Ecosystem: Ubuntu:22.04:LTS
-- Package: python-cryptography
-- Version: 3.4.8-1ubuntu2.3
+Example fields in order: `USN-8087-1`, `CVE-2026-26007`, `USN-8087-1`, `Ubuntu:22.04:LTS`, `python-cryptography`, `3.4.8-1ubuntu2.3`.
+Control: replace final field with `3.4.8-1ubuntu2.2`. These are candidate inputs, not observed verdicts.
 
-https://osv.dev/vulnerability/USN-8087-1
-https://ubuntu.com/security/notices/USN-8087-1
+Sources: https://ubuntu.com/security/notices/USN-8087-1
 
-Control case: 3.4.8-1ubuntu2.2 is listed as affected in OSV. Expected supported/refuted classifications are test hypotheses, not observed transactions. API access and runtime validation still required.
+Context: https://ubuntu.com/security/notices/USN-8087-2
+
+1. Connect owner on Studionet; choose a different reviewer wallet.
+2. Load historical example, sign open_case, verify FINALIZED and readback.
+3. Assess evidence, verify decision and revision.
+4. If supported, request trial; switch to reviewer, approve; switch owner, consume once. A trial marker is not deployment authorization.
+5. Run control in a fresh case; record actual result without forcing a verdict.
