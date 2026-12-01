@@ -43,4 +43,4 @@ class ReleaseAnchor(gl.Contract):
 
     @gl.public.view
     def get_protocol_version(self) -> str:
-        return "patchquorum-anchor-v2"
+        return "patchquorum-anchor-v1"

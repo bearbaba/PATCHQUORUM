@@ -47,7 +47,7 @@ class DeploymentGate(gl.Contract):
     def _current(self,case_id: str):
         a=AnchorAPI(self.anchor).view()
         t=TribunalAPI(self.tribunal).view()
-        if a.get_protocol_version()!="patchquorum-anchor-v2" or t.get_protocol_version()!="patchquorum-tribunal-v2" or t.get_anchor()!=self.anchor.as_hex.lower():
+        if a.get_protocol_version()!="patchquorum-anchor-v1" or t.get_protocol_version()!="patchquorum-tribunal-v1" or t.get_anchor()!=self.anchor.as_hex.lower():
             raise Exception("incompatible contract binding")
         scope=json.loads(a.get_case(case_id))
         d=json.loads(t.get_decision(case_id))
