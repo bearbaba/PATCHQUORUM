@@ -21,6 +21,9 @@ def address(value):
 class ReleaseAnchor(gl.Contract):
     cases: TreeMap[str,str]
 
+    def __init__(self):
+        pass
+
     @gl.public.write
     def open_case(self,case_id: str,osv_id: str, cve: str, usn: str, ecosystem: str, package: str, version: str,reviewer: str) -> None:
         if osv_id != usn or not token(osv_id,100) or not cve.startswith("CVE-") or not token(cve,32) or not usn.startswith("USN-") or not token(usn,32):
