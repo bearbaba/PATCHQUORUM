@@ -55,3 +55,20 @@ The receipts and case identifiers are recorded from the previous live sessions. 
 - No production patch installation, mainnet execution, or independent security audit is claimed.
 
 See also [architecture](ARCHITECTURE.md), [consensus](CONSENSUS.md), [deployment](DEPLOYMENT.md), and [historical example instructions](LIVE-DEMO.md).
+
+## Upgrade evidence — 07/12/2026 (fresh Studionet demo)
+
+Case `20261207a1b2c3d4e5f60718293a4b5c` (USN-8087-1 / CVE-2026-26007 / python-cryptography 3.4.8-1ubuntu2.3), owner = Muse demo wallet, reviewer = independent designated address:
+
+- open_case `0xcc6d87b220b8c9c11026d7e3c1794eb256aa8ef0468c67916ff6e1dd1b2a9966` — FINALIZED SUCCESS
+- assess revision 1 `0x3d48eb77322f2f1d18dca422080e3f5629784ec0af96f931d5d8f1417a27e5ae` — SUPPORTED_FOR_REVIEWED_SCOPE (OSV SUPPORT + Ubuntu SUPPORT, verbatim quote)
+- request_trial rev1 `0xc03c078453729202ee2450eb5952daf5bbc572da5a68fb8042add29eb72a2a02` — REQUESTED
+- approve_trial by owner (not reviewer) `0x61da812723e80cabc7e3c9ac6c2def900913ef2a3c871d2321c83baaaffefe7c` — FINALIZED ERROR, state unchanged
+- consume_trial before approval `0x585355ec1f5cf087b4b30d89f64a2236ae705c3a76ee030f61fd09fe1f4f9f3f` — FINALIZED ERROR
+- re-assess `0x6bd70d6fd8f57e09ba5dd0c63640dccae155a393b7f8aa67b4ace39c87a49cae` — revision 2 SUPPORTED
+- stale revision 1 request/approve/consume `0xb63bc34e72d11796e09b24c5f6b5411c94f1568e0d3cbf4c6e2fe25d510ad091` / `0x917c885f750a992a676c8f1397eeb1a57622c1e0ce9ab885b396b000025461aa` / `0x0d09e5c9ca35df62ed39fc906167891f90b5235c19430a0b5bf0cbea59293a6a` — all FINALIZED ERROR
+- request_trial rev2 `0x4d43226520ab69142a15cd27b7c5809dceef940f4e7cf9cc4c7d5c0fb725737d` — REQUESTED; owner approve `0xf40fcaf117e00eca1d8f72b0859257c97274dac90dd2266f32fdcdf88d2659ea` and unapproved consume `0x8fd96d404d79a927d09b306139f04ec5e159314790f76320e5c1a6d1c785869e` — FINALIZED ERROR
+
+Control case `20261207c0ffee1234567890abcdef12` (still-vulnerable 3.4.8-1ubuntu2.2): assess `0xf2803c0aaa97fd3cdbee1069cd57c7b016add31fdfc2ebb851c7287dd89b9df9` — REFUTED (OSV CONTRADICT); request_trial `0xe05322a1dce58bcfc77b4006082c0ba55fc247a78f36b96e3be94bd4d50e5e6c` — FINALIZED ERROR, no record.
+
+Tests re-run 07/12/2026: 26/26 Python unit tests pass; genvm-lint clean (PatchTribunal 6 methods, DeploymentGate 7 methods). Transcript: `tests/studionet-control-transcript.txt` (control + receipt verification).

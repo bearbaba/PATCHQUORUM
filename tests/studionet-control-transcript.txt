@@ -1,0 +1,16 @@
+read get_case['20261207c0ffee1234567890abcdef12'] -> {"case_id":"20261207c0ffee1234567890abcdef12","cve":"CVE-2026-26007","ecosystem":"Ubuntu:22.04:LTS","osv_id":"USN-8087-1","owner":"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0","package":"python-cryptography","reviewer":"0x4c7cb73ac8f8999af21cfc9ff4cf2333a9508dcb","scope_hash":"8a4aaf2df81375a9bf0f6e649a59003e0eb42f15046e413ee494ab35cac3c043","usn":"USN-8087-1","version":"3.4.8-1ubuntu2.2"}
+assess control: tx=0xf2803c0aaa97fd3cdbee1069cd57c7b016add31fdfc2ebb851c7287dd89b9df9 status=None result=1
+read get_decision['20261207c0ffee1234567890abcdef12'] -> {"case_id":"20261207c0ffee1234567890abcdef12","decision_hash":"0f20234b1313323eac69d80fc692cf67aff368c6d1e86e93615204431b56287b","evidence":{"osv":"CONTRADICT","osv_digest":"48ea6c856960377a504da4adea84e466e353953d5be0c40b5fb3878d502fb74c","osv_url":"https://api.osv.dev/v1/vulns/USN-8087-1","quote":"","status":"REFUTED","vendor":"UNKNOWN","vendor_digest":"","vendor_url":"https://ubuntu.com/security/notices/USN-8087-1"},"revision":1,"scope_hash":"8a4aaf2df81375a9bf0f6e649a59003e0eb42f15046e413ee494ab35cac3c043","status":"REFUTED"}
+request trial on control (expect rejection unless SUPPORTED): tx=0xe05322a1dce58bcfc77b4006082c0ba55fc247a78f36b96e3be94bd4d50e5e6c status=None result=1
+read get_trial_status['20261207c0ffee1234567890abcdef12', 1] -> {}
+verify request trial rev1: tx=0xc03c078453729202ee2450eb5952daf5bbc572da5a68fb8042add29eb72a2a02 status=None result=1
+verify approve by owner rev1 (rejected): tx=0x61da812723e80cabc7e3c9ac6c2def900913ef2a3c871d2321c83baaaffefe7c status=None result=1
+verify consume before approval rev1 (rejected): tx=0x585355ec1f5cf087b4b30d89f64a2236ae705c3a76ee030f61fd09fe1f4f9f3f status=None result=1
+verify re-assess rev2: tx=0x6bd70d6fd8f57e09ba5dd0c63640dccae155a393b7f8aa67b4ace39c87a49cae status=None result=1
+verify request stale rev1 (rejected): tx=0xb63bc34e72d11796e09b24c5f6b5411c94f1568e0d3cbf4c6e2fe25d510ad091 status=None result=1
+verify approve stale rev1 (rejected): tx=0x917c885f750a992a676c8f1397eeb1a57622c1e0ce9ab885b396b000025461aa status=None result=1
+verify consume stale rev1 (rejected): tx=0x0d09e5c9ca35df62ed39fc906167891f90b5235c19430a0b5bf0cbea59293a6a status=None result=1
+verify request trial rev2: tx=0x4d43226520ab69142a15cd27b7c5809dceef940f4e7cf9cc4c7d5c0fb725737d status=None result=1
+verify approve rev2 by owner (rejected): tx=0xf40fcaf117e00eca1d8f72b0859257c97274dac90dd2266f32fdcdf88d2659ea status=None result=1
+verify consume unapproved rev2 (rejected): tx=0x8fd96d404d79a927d09b306139f04ec5e159314790f76320e5c1a6d1c785869e status=None result=1
+verify open control case: tx=0x2074058917256b8f5c925a921f32bae61cfe296c06616645547696bdf8ee7b56 status=None result=1
