@@ -72,3 +72,17 @@ Case `20261207a1b2c3d4e5f60718293a4b5c` (USN-8087-1 / CVE-2026-26007 / python-cr
 Control case `20261207c0ffee1234567890abcdef12` (still-vulnerable 3.4.8-1ubuntu2.2): assess `0xf2803c0aaa97fd3cdbee1069cd57c7b016add31fdfc2ebb851c7287dd89b9df9` — REFUTED (OSV CONTRADICT); request_trial `0xe05322a1dce58bcfc77b4006082c0ba55fc247a78f36b96e3be94bd4d50e5e6c` — FINALIZED ERROR, no record.
 
 Tests re-run 07/12/2026: 26/26 Python unit tests pass; genvm-lint clean (PatchTribunal 6 methods, DeploymentGate 7 methods). Transcript: `tests/studionet-control-transcript.txt` (control + receipt verification).
+
+### Replay-consume proof (07/12/2026, second demo wallet as reviewer)
+
+Case `20261207b1b2c3d4e5f60718293a4b5c` — owner = Muse demo wallet, reviewer = second testnet demo wallet `0xFC9eD9C21195177759Ff17cf8B89E16C8599401b` (created with owner approval, funded with test GEN):
+
+- open_case `0x6b96a9986776c20a142e18fe7cf5badc77930a43ba16b0f6a07e27cacb6a33c4`
+- assess `0x3f75a440fc953d819424a865e41dc75e8f4844f62d174e21c5a5c08bdc0188a7` — SUPPORTED_FOR_REVIEWED_SCOPE revision 1
+- request_trial `0x7287a21c55294e895c3c8f940e18fad021123d6e3f1571f871377be6fdfb183a` — REQUESTED
+- approve_trial by reviewer `0xd691fce9793675b6a7d1137348272bb58214587143ea94b4aa1fc6ebbffb7946` — FINALIZED SUCCESS, status APPROVED, usable=true
+- consume_trial `0x1930af1fc3b8487d7fb4118d14e43f7201e31b3d400ded34ae37920142439bb4` — FINALIZED SUCCESS, status CONSUMED
+- consume_trial replay `0xc6a7c064b763897f64264d55d4ebfe3a94c3f266ea1a35dfe92a366c3d95700c` — FINALIZED ERROR, status stays CONSUMED
+- approve_trial after consume `0x480719a6ca6a297e3561eceb62c1f488a5ebd6b661e5ebf6eb373969417e99f7` — rejected, status stays CONSUMED
+
+Transcript: `tests/studionet-replay-transcript.txt`.
