@@ -1,0 +1,451 @@
+[
+ {
+  "label": "a-gnutls open_case",
+  "contract": "0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC",
+  "function": "open_case",
+  "args": [
+   "7d4284fb7365fa51737669aad721f51a",
+   "USN-7635-1",
+   "CVE-2025-6395",
+   "USN-7635-1",
+   "Ubuntu:24.04:LTS",
+   "gnutls28",
+   "3.8.3-1.1ubuntu3.4",
+   "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "success",
+  "sent_at": "2026-12-11T06:40:29.497495+00:00",
+  "tx": "0xb09a1d145d46a8b40b37dba793701cacc5bda26760d3497ada0bcf7bbfc13595",
+  "receipt_status": "",
+  "receipt_excerpt": "{\"hash\": \"0xb09a1d145d46a8b40b37dba793701cacc5bda26760d3497ada0bcf7bbfc13595\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"open_case\\\",\\\"args\\\":[\\\"7d4284fb7365fa51737669aad721f51a\\\",\\\"USN-7635-1\\\",\\\"CVE-2025-6395\\\",\\\"USN-7635-1\\\",\\\"Ubuntu:24.04:LTS\\\",\\\"gnutls28\\\",\\\"3.8.3-1.1ubuntu3.4\\\",\\\"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796974831, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250000000, \"bootloader_overhead\": 60000, \"max_messages_per_tx\": 0, \"gas_per_changed_slot\": 1000, \"max_commit_timeunits\": 600, \"max_eq_outputs_bytes\": 0, \"min_commit_timeunits\": 30, \"calldata_gas_per_byte\": 16, \"max_propose_timeunits\": 600, \"min_propose_timeunits\": 30, \"receipt_wrapper_bytes\": 1024, \"time_unit_overlay_bps\": 1500, \"max_allocated_messages\": ",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:40:37.895087+00:00"
+ },
+ {
+  "label": "a-gnutls assess",
+  "contract": "0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC",
+  "function": "assess",
+  "args": [
+   "7d4284fb7365fa51737669aad721f51a",
+   "0"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "success",
+  "sent_at": "2026-12-11T06:40:38.763017+00:00",
+  "tx": "0xe919c44ff683ea8e9faac3ec1df4edf77f540756506600456295daf174c91e89",
+  "outcome": "error",
+  "error": "Transaction 0xe919c44ff683ea8e9faac3ec1df4edf77f540756506600456295daf174c91e89 did not reach 'decided' after 10 attempts (polling every 3000ms for a total of 30.0s). Last observed lifecycle state: 'processing'. This may indicate the transaction is still processing, or the network is experiencing delays. Consider increasing 'retries' or 'interval' parameters.\nTransaction object simplified: {\n  \"hash\": \"0xe919c44ff683ea8e9faac3ec1df4edf77f540756506600456295daf174c91e89\",\n  \"from_address\": \"0x5ca25",
+  "recorded_at": "2026-12-11T06:41:27.819351+00:00"
+ },
+ {
+  "label": "a-gnutls decision",
+  "case_id": "7d4284fb7365fa51737669aad721f51a",
+  "status": "SUPPORTED_FOR_REVIEWED_SCOPE",
+  "revision": 1,
+  "decision_hash": "bf96dccbaf5bfd364f1fc5022725d3aca15dd742e694e41ab2b71afd33f654f8",
+  "recorded_at": "2026-12-11T06:41:28.526975+00:00"
+ },
+ {
+  "label": "a-gnutls request_trial",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "request_trial",
+  "args": [
+   "7d4284fb7365fa51737669aad721f51a",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "success",
+  "sent_at": "2026-12-11T06:41:28.527706+00:00",
+  "tx": "0x690607f2c4632efb6c841cf0343cbaa0d34a6dee3187562a6cd7eae893287ded",
+  "receipt_status": "",
+  "receipt_excerpt": "{\"hash\": \"0x690607f2c4632efb6c841cf0343cbaa0d34a6dee3187562a6cd7eae893287ded\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"request_trial\\\",\\\"args\\\":[\\\"7d4284fb7365fa51737669aad721f51a\\\",1]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796974891, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250000000, \"bootloader_overhead\": 60000, \"max_messages_per_tx\": 0, \"gas_per_changed_slot\": 1000, \"max_commit_timeunits\": 600, \"max_eq_outputs_bytes\": 0, \"min_commit_timeunits\": 30, \"calldata_gas_per_byte\": 16, \"max_propose_timeunits\": 600, \"min_propose_timeunits\": 30, \"receipt_wrapper_bytes\": 1024, \"time_unit_overlay_bps\": 1500, \"max_allocated_messages\": 20, \"min_external_gas_limit\": 0, \"fixed_message_reveal_gas\": 100000, \"fixed_propose_receipt_gas\": 210000, \"max_allocation_tree_depth\": 5, \"default",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:41:41.446586+00:00"
+ },
+ {
+  "label": "a-gnutls approve_trial (reviewer)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "approve_trial",
+  "args": [
+   "7d4284fb7365fa51737669aad721f51a",
+   "1"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "expect": "success",
+  "sent_at": "2026-12-11T06:41:41.447307+00:00",
+  "tx": "0xb8a314f3875afd8179f2a0984a018852d1513994a76e2bf752801ac9b2480102",
+  "receipt_status": "",
+  "receipt_excerpt": "{\"hash\": \"0xb8a314f3875afd8179f2a0984a018852d1513994a76e2bf752801ac9b2480102\", \"from_address\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"to_address\": \"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"approve_trial\\\",\\\"args\\\":[\\\"7d4284fb7365fa51737669aad721f51a\\\",1]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796974904, \"fee_accounting\": {\"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250000000, \"bootloader_overhead\": 60000, \"max_messages_per_tx\": 0, \"gas_per_changed_slot\": 1000, \"max_commit_timeunits\": 600, \"max_eq_outputs_bytes\": 0, \"min_commit_timeunits\": 30, \"calldata_gas_per_byte\": 16, \"max_propose_timeunits\": 600, \"min_propose_timeunits\": 30, \"receipt_wrapper_bytes\": 1024, \"time_unit_overlay_bps\": 1500, \"max_allocated_messages\": 20, \"min_external_gas_limit\": 0, \"fixed_message_reveal_gas\": 100000, \"fixed_propose_receipt_gas\": 210000, \"max_allocation_tree_depth\": 5, \"default",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:41:51.039280+00:00"
+ },
+ {
+  "label": "a-gnutls consume_trial",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "consume_trial",
+  "args": [
+   "7d4284fb7365fa51737669aad721f51a",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "success",
+  "sent_at": "2026-12-11T06:41:51.040096+00:00",
+  "tx": "0xba392fd6656232cc650a43f03e306d1bce9dee1eb028522a00263fdc6250b75a",
+  "receipt_status": "",
+  "receipt_excerpt": "{\"hash\": \"0xba392fd6656232cc650a43f03e306d1bce9dee1eb028522a00263fdc6250b75a\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"consume_trial\\\",\\\"args\\\":[\\\"7d4284fb7365fa51737669aad721f51a\\\",1]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796974914, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250000000, \"bootloader_overhead\": 60000, \"max_messages_per_tx\": 0, \"gas_per_changed_slot\": 1000, \"max_commit_timeunits\": 600, \"max_eq_outputs_bytes\": 0, \"min_commit_timeunits\": 30, \"calldata_gas_per_byte\": 16, \"max_propose_timeunits\": 600, \"min_propose_timeunits\": 30, \"receipt_wrapper_bytes\": 1024, \"time_unit_overlay_bps\": 1500, \"max_allocated_messages\": 20, \"min_external_gas_limit\": 0, \"fixed_message_reveal_gas\": 100000, \"fixed_propose_receipt_gas\": 210000, \"max_allocation_tree_depth\": 5, \"default",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:42:03.557217+00:00"
+ },
+ {
+  "label": "a-gnutls consume replay (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "consume_trial",
+  "args": [
+   "7d4284fb7365fa51737669aad721f51a",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:42:03.557993+00:00",
+  "outcome": "error",
+  "error": "sim_estimateTransactionFees failed (code=-32000): execution failed",
+  "recorded_at": "2026-12-11T06:42:05.394507+00:00"
+ },
+ {
+  "label": "b-webrick open_case",
+  "contract": "0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC",
+  "function": "open_case",
+  "args": [
+   "aafba3d7a1d45c987c602c82a5c4ced6",
+   "USN-7709-1",
+   "CVE-2025-6442",
+   "USN-7709-1",
+   "Ubuntu:22.04:LTS",
+   "ruby-webrick",
+   "1.7.0-3ubuntu0.2",
+   "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "success",
+  "sent_at": "2026-12-11T06:42:07.285009+00:00",
+  "tx": "0xcd354a7b46020168e1404907383d3778b9d3cf853e613246960a12b6ab97c854",
+  "receipt_status": "",
+  "receipt_excerpt": "{\"hash\": \"0xcd354a7b46020168e1404907383d3778b9d3cf853e613246960a12b6ab97c854\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC\", \"data\": {\"calldata\": \"FgBMb3Blbl9jYXNlBGFyZ3NFhAJhYWZiYTNkN2ExZDQ1Yzk4N2M2MDJjODJhNWM0Y2VkNlRVU04tNzcwOS0xbENWRS0yMDI1LTY0NDJUVVNOLTc3MDktMYQBVWJ1bnR1OjIyLjA0OkxUU2RydWJ5LXdlYnJpY2uEATEuNy4wLTN1YnVudHUwLjLUAjB4RkM5ZUQ5QzIxMTk1MTc3NzU5RmYxN2NmOEI4OUUxNkM4NTk5NDAxYg==\", \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796974929, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250000000, \"bootloader_overhead\": 60000, \"max_messages_per_tx\": 0, \"gas_per_changed_slot\": 1000, \"max_commit_timeunits\": 600, \"max_eq_outputs_bytes\": 0, \"min_commit_timeunits\": 30, \"calldata_gas_per_byte\": 16, \"max_propose_timeunits\": 600, \"min_propose_timeunits\": 30, \"receipt_wrapper_bytes\": 1024, \"time_unit_overlay_bps\": 1500, \"max_allocated_m",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:42:15.677193+00:00"
+ },
+ {
+  "label": "b-webrick assess",
+  "contract": "0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC",
+  "function": "assess",
+  "args": [
+   "aafba3d7a1d45c987c602c82a5c4ced6",
+   "0"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "success",
+  "sent_at": "2026-12-11T06:42:16.373296+00:00",
+  "tx": "0x4653fb987e4ffae59992f039410ed5116043c4d1a9e1837fbf1aaf06b0de0b84",
+  "receipt_status": "",
+  "receipt_excerpt": "{\"hash\": \"0x4653fb987e4ffae59992f039410ed5116043c4d1a9e1837fbf1aaf06b0de0b84\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"assess\\\",\\\"args\\\":[\\\"aafba3d7a1d45c987c602c82a5c4ced6\\\",0]}\"}, \"fee_value\": 389107200010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796974946, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 389107200010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 389107200010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 97276800000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 389107200010352, \"message\": 0, \"overlay\": 1552, \"primary\": 389107200008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 389107200010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250000000, \"bootloader_overhead\": 60000, \"max_messages_per_tx\": 0, \"gas_per_changed_slot\": 1000, \"max_commit_timeunits\": 600, \"max_eq_outputs_bytes\": 0, \"min_commit_timeunits\": 30, \"calldata_gas_per_byte\": 16, \"max_propose_timeunits\": 600, \"min_propose_timeunits\": 30, \"receipt_wrapper_bytes\": 1024, \"time_unit_overlay_bps\": 1500, \"max_allocated_messages\": 20, \"min_external_gas_limit\": 0, \"fixed_message_reveal_gas\": 100000, \"fixed_propose_receipt_gas\": 210000, \"max_allocation_tree_depth\": 5, \"default_extern",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:42:57.739043+00:00"
+ },
+ {
+  "label": "b-webrick decision",
+  "case_id": "aafba3d7a1d45c987c602c82a5c4ced6",
+  "status": "SUPPORTED_FOR_REVIEWED_SCOPE",
+  "revision": 1,
+  "decision_hash": "281e506e4d0b12aa4d3f01f8a8841c363d536039e4086339f83347416921ce75",
+  "recorded_at": "2026-12-11T06:42:58.828316+00:00"
+ },
+ {
+  "label": "b-webrick request_trial",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "request_trial",
+  "args": [
+   "aafba3d7a1d45c987c602c82a5c4ced6",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "success",
+  "sent_at": "2026-12-11T06:42:58.829293+00:00",
+  "tx": "0xb008b3c96c9444040825953404c29683ec657ebed2a8602faf4cf871bacc943b",
+  "receipt_status": "",
+  "receipt_excerpt": "{\"hash\": \"0xb008b3c96c9444040825953404c29683ec657ebed2a8602faf4cf871bacc943b\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"request_trial\\\",\\\"args\\\":[\\\"aafba3d7a1d45c987c602c82a5c4ced6\\\",1]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796974981, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250000000, \"bootloader_overhead\": 60000, \"max_messages_per_tx\": 0, \"gas_per_changed_slot\": 1000, \"max_commit_timeunits\": 600, \"max_eq_outputs_bytes\": 0, \"min_commit_timeunits\": 30, \"calldata_gas_per_byte\": 16, \"max_propose_timeunits\": 600, \"min_propose_timeunits\": 30, \"receipt_wrapper_bytes\": 1024, \"time_unit_overlay_bps\": 1500, \"max_allocated_messages\": 20, \"min_external_gas_limit\": 0, \"fixed_message_reveal_gas\": 100000, \"fixed_propose_receipt_gas\": 210000, \"max_allocation_tree_depth\": 5, \"default",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:43:08.088425+00:00"
+ },
+ {
+  "label": "b-webrick approve_trial (reviewer)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "approve_trial",
+  "args": [
+   "aafba3d7a1d45c987c602c82a5c4ced6",
+   "1"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "expect": "success",
+  "sent_at": "2026-12-11T06:43:08.089443+00:00",
+  "tx": "0x87237dc21addf7db3d595208a37f1b57f19997d5881fd942a0d11e589e564dfa",
+  "receipt_status": "",
+  "receipt_excerpt": "{\"hash\": \"0x87237dc21addf7db3d595208a37f1b57f19997d5881fd942a0d11e589e564dfa\", \"from_address\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"to_address\": \"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f\", \"data\": {\"calldata\": \"FgBsYXBwcm92ZV90cmlhbARhcmdzFYQCYWFmYmEzZDdhMWQ0NWM5ODdjNjAyYzgyYTVjNGNlZDYJ\", \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796974991, \"fee_accounting\": {\"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250000000, \"bootloader_overhead\": 60000, \"max_messages_per_tx\": 0, \"gas_per_changed_slot\": 1000, \"max_commit_timeunits\": 600, \"max_eq_outputs_bytes\": 0, \"min_commit_timeunits\": 30, \"calldata_gas_per_byte\": 16, \"max_propose_timeunits\": 600, \"min_propose_timeunits\": 30, \"receipt_wrapper_bytes\": 1024, \"time_unit_overlay_bps\": 1500, \"max_allocated_messages\": 20, \"min_external_gas_limit\": 0, \"fixed_message_reveal_gas\": 100000, \"fixed_propose_receipt_gas\": 210000, \"max_allocation_tree_depth\": 5, \"default_external_ga",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:43:17.514615+00:00"
+ },
+ {
+  "label": "b-webrick revoke_trial (reviewer)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "revoke_trial",
+  "args": [
+   "aafba3d7a1d45c987c602c82a5c4ced6",
+   "1"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "expect": "success",
+  "sent_at": "2026-12-11T06:43:17.515531+00:00",
+  "tx": "0xc1a8c2405141574b47e1200e7ceb980690d00a62ddf55f4e2a09dfde80c94dde",
+  "receipt_status": "",
+  "receipt_excerpt": "{\"hash\": \"0xc1a8c2405141574b47e1200e7ceb980690d00a62ddf55f4e2a09dfde80c94dde\", \"from_address\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"to_address\": \"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"revoke_trial\\\",\\\"args\\\":[\\\"aafba3d7a1d45c987c602c82a5c4ced6\\\",1]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796974999, \"fee_accounting\": {\"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250000000, \"bootloader_overhead\": 60000, \"max_messages_per_tx\": 0, \"gas_per_changed_slot\": 1000, \"max_commit_timeunits\": 600, \"max_eq_outputs_bytes\": 0, \"min_commit_timeunits\": 30, \"calldata_gas_per_byte\": 16, \"max_propose_timeunits\": 600, \"min_propose_timeunits\": 30, \"receipt_wrapper_bytes\": 1024, \"time_unit_overlay_bps\": 1500, \"max_allocated_messages\": 20, \"min_external_gas_limit\": 0, \"fixed_message_reveal_gas\": 100000, \"fixed_propose_receipt_gas\": 210000, \"max_allocation_tree_depth\": 5, \"default_",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:43:25.817431+00:00"
+ },
+ {
+  "label": "b-webrick consume after revoke (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "consume_trial",
+  "args": [
+   "aafba3d7a1d45c987c602c82a5c4ced6",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:43:25.818351+00:00",
+  "outcome": "error",
+  "error": "sim_estimateTransactionFees failed (code=-32000): execution failed",
+  "recorded_at": "2026-12-11T06:43:27.582243+00:00"
+ },
+ {
+  "label": "c-cipher-vuln open_case",
+  "contract": "0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC",
+  "function": "open_case",
+  "args": [
+   "3894276103b9ade142bed2a501c249e9",
+   "USN-7746-1",
+   "CVE-2025-9287",
+   "USN-7746-1",
+   "Ubuntu:24.04:LTS",
+   "node-cipher-base",
+   "1.0.4-6",
+   "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "success",
+  "sent_at": "2026-12-11T06:43:28.943674+00:00",
+  "tx": "0xd33721b7e92d5d6e3f6adc032a5202e709ccb676c31de47e384890eb9e01b0c3",
+  "receipt_status": "",
+  "receipt_excerpt": "{\"hash\": \"0xd33721b7e92d5d6e3f6adc032a5202e709ccb676c31de47e384890eb9e01b0c3\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"open_case\\\",\\\"args\\\":[\\\"3894276103b9ade142bed2a501c249e9\\\",\\\"USN-7746-1\\\",\\\"CVE-2025-9287\\\",\\\"USN-7746-1\\\",\\\"Ubuntu:24.04:LTS\\\",\\\"node-cipher-base\\\",\\\"1.0.4-6\\\",\\\"0xFC9eD9C21195177759Ff17cf8B89E16C8599401b\\\"]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975011, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250000000, \"bootloader_overhead\": 60000, \"max_messages_per_tx\": 0, \"gas_per_changed_slot\": 1000, \"max_commit_timeunits\": 600, \"max_eq_outputs_bytes\": 0, \"min_commit_timeunits\": 30, \"calldata_gas_per_byte\": 16, \"max_propose_timeunits\": 600, \"min_propose_timeunits\": 30, \"receipt_wrapper_bytes\": 1024, \"time_unit_overlay_bps\": 1500, \"max_allocated_messages\": 20,",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:43:37.357294+00:00"
+ },
+ {
+  "label": "c-cipher-vuln assess",
+  "contract": "0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC",
+  "function": "assess",
+  "args": [
+   "3894276103b9ade142bed2a501c249e9",
+   "0"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "success",
+  "sent_at": "2026-12-11T06:43:38.168704+00:00",
+  "tx": "0x9049070e58dffc7725120b18eb3025e7d378338d321feb0062420df1274352d4",
+  "outcome": "error",
+  "error": "Transaction 0x9049070e58dffc7725120b18eb3025e7d378338d321feb0062420df1274352d4 did not reach 'decided' after 10 attempts (polling every 3000ms for a total of 30.0s). Last observed lifecycle state: 'processing'. This may indicate the transaction is still processing, or the network is experiencing delays. Consider increasing 'retries' or 'interval' parameters.\nTransaction object simplified: {\n  \"hash\": \"0x9049070e58dffc7725120b18eb3025e7d378338d321feb0062420df1274352d4\",\n  \"from_address\": \"0x5ca25",
+  "recorded_at": "2026-12-11T06:44:28.144910+00:00"
+ },
+ {
+  "label": "c-cipher-vuln decision",
+  "case_id": "3894276103b9ade142bed2a501c249e9",
+  "status": "",
+  "revision": 0,
+  "decision_hash": "",
+  "recorded_at": "2026-12-11T06:44:28.935152+00:00"
+ },
+ {
+  "label": "c-cipher-vuln request_trial on unsupported decision (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "request_trial",
+  "args": [
+   "3894276103b9ade142bed2a501c249e9",
+   "0"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:44:28.936190+00:00",
+  "outcome": "error",
+  "error": "sim_estimateTransactionFees failed (code=-32000): execution failed",
+  "recorded_at": "2026-12-11T06:44:30.786942+00:00"
+ },
+ {
+  "label": "c-cipher-vuln decision",
+  "case_id": "3894276103b9ade142bed2a501c249e9",
+  "status": "REFUTED",
+  "revision": 1,
+  "decision_hash": "beccb46ee7db984a9f685a9a84a29e3cb8416df659cac3e3ab6f3ea7e20e2e61",
+  "recorded_at": "2026-12-11T06:45:42.543852+00:00"
+ },
+ {
+  "label": "c-cipher-vuln request_trial on unsupported decision (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "request_trial",
+  "args": [
+   "3894276103b9ade142bed2a501c249e9",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:45:42.544854+00:00",
+  "outcome": "error",
+  "error": "Transaction reverted: EVM tx 0x6f0a1d118ae0277cc07ba0c761d400b67152af05208ac840db857e0fd2a3112e to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeeValueMustBeNonZero(1)",
+  "tx": "0x6f0a1d118ae0277cc07ba0c761d400b67152af05208ac840db857e0fd2a3112e",
+  "recorded_at": "2026-12-11T06:45:47.549136+00:00"
+ },
+ {
+  "label": "a-gnutls consume replay (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "consume_trial",
+  "args": [
+   "7d4284fb7365fa51737669aad721f51a",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:45:47.550127+00:00",
+  "outcome": "error",
+  "error": "Transaction reverted: EVM tx 0x3d590d9f9c5866fd9f95c36fb15a1411b88357aa5eb977e4eb757830ee993af5 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeeValueMustBeNonZero(1)",
+  "tx": "0x3d590d9f9c5866fd9f95c36fb15a1411b88357aa5eb977e4eb757830ee993af5",
+  "recorded_at": "2026-12-11T06:45:53.552957+00:00"
+ },
+ {
+  "label": "b-webrick consume after revoke (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "consume_trial",
+  "args": [
+   "aafba3d7a1d45c987c602c82a5c4ced6",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:45:53.553916+00:00",
+  "outcome": "error",
+  "error": "Transaction reverted: EVM tx 0xe1ec1670fb72872c85e7e7961989ce03c7693dee26ce4ff09fb8de540445c931 to consensus contract 0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575 was reverted. FeeValueMustBeNonZero(1)",
+  "tx": "0xe1ec1670fb72872c85e7e7961989ce03c7693dee26ce4ff09fb8de540445c931",
+  "recorded_at": "2026-12-11T06:45:59.378481+00:00"
+ },
+ {
+  "label": "c-cipher-vuln decision",
+  "case_id": "3894276103b9ade142bed2a501c249e9",
+  "status": "REFUTED",
+  "revision": 1,
+  "decision_hash": "beccb46ee7db984a9f685a9a84a29e3cb8416df659cac3e3ab6f3ea7e20e2e61",
+  "recorded_at": "2026-12-11T06:46:22.580089+00:00"
+ },
+ {
+  "label": "c-cipher-vuln request_trial on unsupported decision (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "request_trial",
+  "args": [
+   "3894276103b9ade142bed2a501c249e9",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:46:22.581144+00:00",
+  "tx": "0x9573329659fdd7adfaa642dedbd2769acca98090b606dcca6738c76461745779",
+  "receipt_excerpt": "{\"hash\": \"0x9573329659fdd7adfaa642dedbd2769acca98090b606dcca6738c76461745779\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"request_trial\\\",\\\"args\\\":[\\\"3894276103b9ade142bed2a501c249e9\\\",1]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975185, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:46:31.694217+00:00"
+ },
+ {
+  "label": "a-gnutls consume replay (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "consume_trial",
+  "args": [
+   "7d4284fb7365fa51737669aad721f51a",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:46:31.695313+00:00",
+  "tx": "0xf3208e3cc4fc28c6cd15ea175a3a691ee3bac98e3a67050862e76bec7ac36c4a",
+  "receipt_excerpt": "{\"hash\": \"0xf3208e3cc4fc28c6cd15ea175a3a691ee3bac98e3a67050862e76bec7ac36c4a\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"consume_trial\\\",\\\"args\\\":[\\\"7d4284fb7365fa51737669aad721f51a\\\",1]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975194, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:46:40.784172+00:00"
+ },
+ {
+  "label": "b-webrick consume after revoke (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "consume_trial",
+  "args": [
+   "aafba3d7a1d45c987c602c82a5c4ced6",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:46:40.785192+00:00",
+  "tx": "0x7020a35e9e62cb9cef7713e9e6aca9d30b2a0d2767226d38ff53fd2503b8b227",
+  "receipt_excerpt": "{\"hash\": \"0x7020a35e9e62cb9cef7713e9e6aca9d30b2a0d2767226d38ff53fd2503b8b227\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"consume_trial\\\",\\\"args\\\":[\\\"aafba3d7a1d45c987c602c82a5c4ced6\\\",1]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975203, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:46:56.414928+00:00"
+ },
+ {
+  "label": "c-cipher-vuln request_trial on unsupported decision (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "request_trial",
+  "args": [
+   "3894276103b9ade142bed2a501c249e9",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:47:00.920972+00:00",
+  "tx": "0x51a6f2b6945ab9f7fd3252a9f1836db4a7d4b516444e55353108d899f469636e",
+  "receipt_excerpt": "{\"hash\": \"0x51a6f2b6945ab9f7fd3252a9f1836db4a7d4b516444e55353108d899f469636e\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"request_trial\\\",\\\"args\\\":[\\\"3894276103b9ade142bed2a501c249e9\\\",1]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975223, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:47:13.651525+00:00"
+ },
+ {
+  "label": "a-gnutls consume replay (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "consume_trial",
+  "args": [
+   "7d4284fb7365fa51737669aad721f51a",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:47:13.652624+00:00",
+  "tx": "0x0713fcdb1856c6ed8c59560f603060ebb39dda80fe2fabb52f96cb3fab47328c",
+  "receipt_excerpt": "{\"hash\": \"0x0713fcdb1856c6ed8c59560f603060ebb39dda80fe2fabb52f96cb3fab47328c\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"consume_trial\\\",\\\"args\\\":[\\\"7d4284fb7365fa51737669aad721f51a\\\",1]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975236, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:47:25.674179+00:00"
+ },
+ {
+  "label": "b-webrick consume after revoke (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "consume_trial",
+  "args": [
+   "aafba3d7a1d45c987c602c82a5c4ced6",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "expect": "rejection",
+  "sent_at": "2026-12-11T06:47:25.675303+00:00",
+  "tx": "0x6524752c27a065e5c669f11c05034a9f0bd9b48edcdbe34a42ed2a72de4d46a0",
+  "receipt_excerpt": "{\"hash\": \"0x6524752c27a065e5c669f11c05034a9f0bd9b48edcdbe34a42ed2a72de4d46a0\", \"from_address\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"to_address\": \"0x6C6B8A37072c42520684B45057D78Cc34fC4b08f\", \"data\": {\"calldata\": {\"readable\": \"{\\\"\\\":\\\"consume_trial\\\",\\\"args\\\":[\\\"aafba3d7a1d45c987c602c82a5c4ced6\\\",1]}\"}, \"fee_value\": 377414400010352, \"salt_nonce\": 0, \"user_value\": 0, \"valid_until\": 1796975248, \"fee_accounting\": {\"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"source\": \"submission\", \"status\": \"active\", \"top_ups\": [{\"amount\": 377414400010352, \"sender\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\", \"messageFees\": 0, \"primaryAmount\": 377414400010352, \"feesDistribution\": {\"rotations\": [3], \"appealRounds\": 0, \"totalMessageFees\": 0, \"executionConsumed\": 0, \"receiptFeeMaxGasPrice\": 300000000, \"storageFeeMaxGasPrice\": 300000000, \"maxPriceGenPerTimeUnit\": 2, \"executionBudgetPerRound\": 94353600000000, \"leaderTimeunitsAllocation\": 100, \"validatorTimeunitsAllocation\": 200}}], \"version\": 2, \"user_value\": 0, \"contributions\": [{\"amount\": 377414400010352, \"message\": 0, \"overlay\": 1552, \"primary\": 377414400008800, \"depositor\": \"0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0\"}], \"locked_prices\": {\"genPerTimeUnit\": 1, \"receiptGasPrice\": 250000000, \"storageUnitPrice\": 250000000}, \"paid_fee_value\": 377414400010352, \"total_refunded\": 0, \"policy_snapshot\": {\"intrinsic_gas\": 21000, \"extra_exec_gas\": 210000, \"gen_per_time_unit\": 1, \"receipt_gas_price\": 250000000, \"storage_unit_price\": 250",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-11T06:47:34.686169+00:00"
+ }
+]
