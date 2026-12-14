@@ -379,5 +379,341 @@
   "recorded_at": "2026-12-11T06:46:56.414928+00:00",
   "explorer_status": "FINALIZED",
   "execution_result": "ERROR"
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "d-jq open_case",
+  "contract": "0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC",
+  "function": "open_case",
+  "args": [
+   "924421692bed51a7806dd25bac12367f",
+   "USN-9782-1",
+   "CVE-2025-9403",
+   "USN-9782-1",
+   "Ubuntu:22.04:LTS",
+   "jq",
+   "1.6-2.1ubuntu3.4",
+   "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-14T03:44:21.517376+00:00",
+  "tx": "0x2feb7f509b5c53723b380da14bc1c93ec531019cbc9a43f9a3ec58024fddaadd",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-14T03:44:33.231865+00:00",
+  "lifecycle": {
+   "state": "finalized",
+   "outcome": "accepted"
+  },
+  "result_name": "MAJORITY_AGREE",
+  "execution_error": false
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "d-jq assess",
+  "contract": "0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC",
+  "function": "assess",
+  "args": [
+   "924421692bed51a7806dd25bac12367f",
+   "0"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-14T03:44:33.232363+00:00",
+  "tx": "0xe4eeceab2c0159fd44bb0f2d9efe01ff3760b9156b7a553b52d35935d031b35b",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-14T03:45:38.224048+00:00",
+  "note": "receipt wait timed out client-side; tx finalized on-chain",
+  "lifecycle": {
+   "state": "finalized",
+   "outcome": "accepted"
+  },
+  "result_name": "MAJORITY_AGREE",
+  "execution_error": false
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "d-jq decision",
+  "case_id": "924421692bed51a7806dd25bac12367f",
+  "advisory": "USN-9782-1",
+  "cve": "CVE-2025-9403",
+  "ecosystem": "Ubuntu:22.04:LTS",
+  "package": "jq",
+  "version": "1.6-2.1ubuntu3.4",
+  "status": "INSUFFICIENT",
+  "revision": 1,
+  "quote": "",
+  "decision_hash": "5937da96dcd208d3f2da9a2cddf5cbf2ad81be27f4f2a326a2f6741cc35dd4c8",
+  "recorded_at": "2026-12-14T03:45:39.258597+00:00",
+  "note": "OSV SUPPORT, vendor UNKNOWN; superseded by revision 2"
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "e-tar open_case",
+  "contract": "0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC",
+  "function": "open_case",
+  "args": [
+   "494e6bfd2c5d116e2b320c72df53c4e9",
+   "USN-9755-1",
+   "CVE-2026-18477",
+   "USN-9755-1",
+   "Ubuntu:24.04:LTS",
+   "tar",
+   "1.35+dfsg-3ubuntu0.5",
+   "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-14T03:45:40.164163+00:00",
+  "tx": "0xd79c385d5bc3a00b6830d1c31dc0ef8fe4dd29e7d50c486150043abccbe0eabb",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-14T03:45:49.512906+00:00",
+  "lifecycle": {
+   "state": "finalized",
+   "outcome": "accepted"
+  },
+  "result_name": "MAJORITY_AGREE",
+  "execution_error": false
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "e-tar assess",
+  "contract": "0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC",
+  "function": "assess",
+  "args": [
+   "494e6bfd2c5d116e2b320c72df53c4e9",
+   "0"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-14T03:45:49.513642+00:00",
+  "tx": "0x615f1863b6a6f3712ad2bc761b6cb6fffafffa828664a40b3cef20a97ea2b2c4",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-14T03:46:14.646118+00:00",
+  "lifecycle": {
+   "state": "finalized",
+   "outcome": "accepted"
+  },
+  "result_name": "MAJORITY_AGREE",
+  "execution_error": false
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "e-tar decision",
+  "case_id": "494e6bfd2c5d116e2b320c72df53c4e9",
+  "advisory": "USN-9755-1",
+  "cve": "CVE-2026-18477",
+  "ecosystem": "Ubuntu:24.04:LTS",
+  "package": "tar",
+  "version": "1.35+dfsg-3ubuntu0.5",
+  "status": "SUPPORTED_FOR_REVIEWED_SCOPE",
+  "revision": 1,
+  "quote": "The problem can be corrected by updating your system to the following package versions: UBUNTU RELEASE PACKAGE VERSION 26.04 LTS resolute tar \u2013 1.35+dfsg-4ubuntu0.5 24.04 LTS noble tar \u2013 1.35+dfsg-3ubuntu0.5 22.04 LTS jammy tar \u2013 1.34+dfsg-1ubuntu0.1.22.04.7",
+  "decision_hash": "f3e940a6701495136174aba7b76e0b8f6f64262f6b81809d50f0120691d5de03",
+  "recorded_at": "2026-12-14T03:46:15.748073+00:00"
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "e-tar request_trial",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "request_trial",
+  "args": [
+   "494e6bfd2c5d116e2b320c72df53c4e9",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-14T03:46:15.749052+00:00",
+  "tx": "0x5387044b5ebc89ae7533931b77a5dd72e8d18f53f5fa17327b9cb5730869b342",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-14T03:46:32.958080+00:00",
+  "lifecycle": {
+   "state": "finalized",
+   "outcome": "accepted"
+  },
+  "result_name": "MAJORITY_AGREE",
+  "execution_error": false
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "e-tar approve_trial (reviewer)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "approve_trial",
+  "args": [
+   "494e6bfd2c5d116e2b320c72df53c4e9",
+   "1"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-14T03:46:32.958963+00:00",
+  "tx": "0x28a8f88c4d5628785892716b273338e5cbdc57de595fc8faa33d6407eac54409",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-14T03:46:49.239831+00:00",
+  "lifecycle": {
+   "state": "finalized",
+   "outcome": "accepted"
+  },
+  "result_name": "MAJORITY_AGREE",
+  "execution_error": false
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "e-tar revoke_trial (reviewer)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "revoke_trial",
+  "args": [
+   "494e6bfd2c5d116e2b320c72df53c4e9",
+   "1"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-14T03:46:49.240764+00:00",
+  "tx": "0x2fc95b7f4d764eac392855440b4a78c488d779be50a259de878955ef25a45f9b",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-14T03:46:59.372433+00:00",
+  "lifecycle": {
+   "state": "finalized",
+   "outcome": "accepted"
+  },
+  "result_name": "MAJORITY_AGREE",
+  "execution_error": false
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "d-jq assess revision 2 (retry after INSUFFICIENT)",
+  "contract": "0x732B0C53B62D8ffA0a7F08d7a79C0E346F5eFfDC",
+  "function": "assess",
+  "args": [
+   "924421692bed51a7806dd25bac12367f",
+   "1"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-14T03:47:20.909704+00:00",
+  "tx": "0x220c8dc218a6e7984d68164e3aaf1a61d75515365829a90ecdf766e5e2da9845",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-14T03:48:15.184023+00:00",
+  "note": "receipt wait timed out client-side; tx finalized on-chain",
+  "lifecycle": {
+   "state": "finalized",
+   "outcome": "accepted"
+  },
+  "result_name": "MAJORITY_AGREE",
+  "execution_error": false
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "d-jq decision revision 2",
+  "case_id": "924421692bed51a7806dd25bac12367f",
+  "advisory": "USN-9782-1",
+  "cve": "CVE-2025-9403",
+  "ecosystem": "Ubuntu:22.04:LTS",
+  "package": "jq",
+  "version": "1.6-2.1ubuntu3.4",
+  "status": "SUPPORTED_FOR_REVIEWED_SCOPE",
+  "revision": 2,
+  "quote": "22.04 LTS jammy jq \u2013 1.6-2.1ubuntu3.4 libjq1 \u2013 1.6-2.1ubuntu3.4",
+  "decision_hash": "d56b775eee9d9a6555527359c7f3793ba0d2a6420e695a42430634b44130bb80",
+  "recorded_at": "2026-12-14T03:48:16.538669+00:00"
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "d-jq request_trial",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "request_trial",
+  "args": [
+   "924421692bed51a7806dd25bac12367f",
+   "2"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-14T03:49:40.297499+00:00",
+  "tx": "0x9c597d3f328de872a4401f543ea6772b94b2afc4ce37dd47216231f921992534",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-14T03:49:51.932584+00:00",
+  "lifecycle": {
+   "state": "finalized",
+   "outcome": "accepted"
+  },
+  "result_name": "MAJORITY_AGREE",
+  "execution_error": false
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "d-jq approve_trial (reviewer)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "approve_trial",
+  "args": [
+   "924421692bed51a7806dd25bac12367f",
+   "2"
+  ],
+  "caller": "0xFC9eD9C21195177759Ff17cf8B89E16C8599401b",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-14T03:49:51.933448+00:00",
+  "tx": "0x2f7e878b379d3678aa4a9509d85f0972564e51a3d2b68dfc1d743e8a1498abef",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-14T03:50:06.816533+00:00",
+  "lifecycle": {
+   "state": "finalized",
+   "outcome": "accepted"
+  },
+  "result_name": "MAJORITY_AGREE",
+  "execution_error": false
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "d-jq consume_trial",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "consume_trial",
+  "args": [
+   "924421692bed51a7806dd25bac12367f",
+   "2"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "success",
+  "sent_at": "2026-12-14T03:50:06.818410+00:00",
+  "tx": "0x7e9fdaf1a4e2376e7fd579512fa886ca8972a4436f6fcf47d8cc914047de7841",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-14T03:50:21.630758+00:00",
+  "lifecycle": {
+   "state": "finalized",
+   "outcome": "accepted"
+  },
+  "result_name": "MAJORITY_AGREE",
+  "execution_error": false
+ },
+ {
+  "project": "PATCHQUORUM",
+  "label": "d-jq consume replay (expect rejection)",
+  "contract": "0x6C6B8A37072c42520684B45057D78Cc34fC4b08f",
+  "function": "consume_trial",
+  "args": [
+   "924421692bed51a7806dd25bac12367f",
+   "2"
+  ],
+  "caller": "0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0",
+  "value_wei": 0,
+  "expect": "rejection",
+  "sent_at": "2026-12-14T03:50:21.631869+00:00",
+  "tx": "0x6729ccad04b7e7f46ff70846aba12a7ec3f1bdec96be6c143aa2f3913b80f32a",
+  "outcome": "finalized",
+  "recorded_at": "2026-12-14T03:50:32.064053+00:00",
+  "lifecycle": {
+   "state": "finalized",
+   "outcome": "accepted"
+  },
+  "result_name": "MAJORITY_AGREE",
+  "execution_error": true
  }
 ]
